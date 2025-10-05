@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Primary Colors */
+        --color-primary: #F8BBD9;
+        /* baby-pink */
+        --color-primary-foreground: #2D2A32;
+        /* charcoal */
+
+        /* Secondary Colors */
+        --color-secondary: #E8A5C8;
+        /* deeper-pink */
+        --color-secondary-foreground: #2D2A32;
+        /* charcoal */
+
+        /* Accent Colors */
+        --color-accent: #B8E6B8;
+        /* soft-mint-green */
+        --color-accent-foreground: #2D2A32;
+        /* charcoal */
+
+        /* Background Colors */
+        --color-background: #FEFCFF;
+        /* warm-white */
+        --color-foreground: #2D2A32;
+        /* charcoal */
+
+        /* Surface Colors */
+        --color-card: #F9F7FA;
+        /* elevated-surface */
+        --color-card-foreground: #2D2A32;
+        /* charcoal */
+        --color-popover: #F9F7FA;
+        /* elevated-surface */
+        --color-popover-foreground: #2D2A32;
+        /* charcoal */
+
+        /* Muted Colors */
+        --color-muted: #F9F7FA;
+        /* elevated-surface */
+        --color-muted-foreground: #6B6570;
+        /* mid-tone-gray */
+
+        /* Border and Input */
+        --color-border: rgba(248, 187, 217, 0.2);
+        /* baby-pink-20 */
+        --color-input: #F9F7FA;
+        /* elevated-surface */
+        --color-ring: #F8BBD9;
+        /* baby-pink */
+
+        /* State Colors */
+        --color-success: #7BC97B;
+        /* soft-green */
+        --color-success-foreground: #FFFFFF;
+        /* white */
+
+        --color-warning: #F4C2A1;
+        /* peachy-orange */
+        --color-warning-foreground: #2D2A32;
+        /* charcoal */
+
+        --color-error: #E8A5A5;
+        /* muted-coral */
+        --color-error-foreground: #FFFFFF;
+        /* white */
+
+        --color-destructive: #E8A5A5;
+        /* muted-coral */
+        --color-destructive-foreground: #FFFFFF;
+        /* white */
+
+        /* Text Colors */
+        --color-text-primary: #2D2A32;
+        /* charcoal */
+        --color-text-secondary: #6B6570;
+        /* mid-tone-gray */
+
+        /* Shadow Colors */
+        --shadow-primary: rgba(248, 187, 217, 0.15);
+        /* baby-pink-15 */
+        --shadow-neutral: rgba(45, 42, 50, 0.1);
+        /* charcoal-10 */
+
+        /* Border Radius */
+        --radius: 8px;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+
+    /* Typography Classes */
+    .font-heading {
+        font-family: 'Playfair Display', serif;
+    }
+
+    .font-body {
+        font-family: 'Inter', sans-serif;
+    }
+
+    .font-caption {
+        font-family: 'Source Sans Pro', sans-serif;
+    }
+
+    .font-data {
+        font-family: 'JetBrains Mono', monospace;
+    }
+}
+
+@layer components {
+
+    /* Custom Shadow Utilities */
+    .shadow-soft {
+        box-shadow: 0 2px 4px var(--shadow-primary), 0 1px 2px var(--shadow-neutral);
+    }
+
+    .shadow-elevated {
+        box-shadow: 0 4px 8px var(--shadow-primary), 0 2px 4px var(--shadow-neutral);
+    }
+
+    .shadow-modal {
+        box-shadow: 0 12px 24px var(--shadow-primary), 0 4px 8px var(--shadow-neutral);
+    }
+
+    /* Animation Utilities */
+    .animate-gentle-bounce {
+        animation: gentle-bounce 0.3s ease-out;
+    }
+
+    .animate-soft-pulse {
+        animation: soft-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes gentle-bounce {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-2px);
+        }
+    }
+
+    @keyframes soft-pulse {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.8;
+        }
+    }
+
+    /* Transition Utilities */
+    .transition-smooth {
+        transition: all 300ms ease-out;
+    }
+
+    .transition-quick {
+        transition: all 150ms ease-out;
+    }
+}
